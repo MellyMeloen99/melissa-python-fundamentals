@@ -48,8 +48,25 @@ def verzamel_klant():
     - Leeftijd en besteding moeten getallen zijn (anders opnieuw vragen)
     - Klanttype mag alleen geldige waarden hebben (anders opnieuw vragen)
     """
-    # TODO: implementeer deze functie
-    pass
+    naam = input("Wat is jouw naam?")
+    leeftijd = input("Hoe oud ben je?")
+    besteding = input("Wat is jouw bestedingsniveau per maand in euro's?")
+    klanttype = input("Is het klanttype 'nieuw', 'bestaand' of 'premium'?")
+
+                        
+    customer_dict = {
+        "naam": naam,
+        "leeftijd": leeftijd,
+        "besteding": besteding,
+        "klanttype": ["nieuw", "bestaand", "premium"]
+    }
+
+    return customer_dict
+
+
+klant = verzamel_klant()
+
+
 
 
 def genereer_advies(klant):
