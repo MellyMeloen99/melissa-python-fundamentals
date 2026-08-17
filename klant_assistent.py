@@ -49,8 +49,8 @@ def verzamel_klant():
     - Klanttype mag alleen geldige waarden hebben (anders opnieuw vragen)
     """
     naam = input("Wat is jouw naam?")
-    leeftijd = input("Hoe oud ben je?")
-    besteding = input("Wat is jouw bestedingsniveau per maand in euro's?")
+    leeftijd = int(input("Hoe oud ben je?"))
+    besteding = float(input("Wat is jouw bestedingsniveau per maand in euro's?"))
     klanttype = input("Is het klanttype 'nieuw', 'bestaand' of 'premium'?")
 
                         
@@ -58,7 +58,7 @@ def verzamel_klant():
         "naam": naam,
         "leeftijd": leeftijd,
         "besteding": besteding,
-        "klanttype": ["nieuw", "bestaand", "premium"]
+        "klanttype": klanttype
     }
 
     return customer_dict
@@ -90,8 +90,23 @@ def genereer_advies(klant):
     2. Gebruik if / elif / else in de juiste volgorde (prioriteit)
     3. Return één advieslabel
     """
-    # TODO: implementeer deze functie
-    pass
+    leeftijd = klant["leeftijd"]
+    besteding = klant["besteding"]
+    klanttype = klant["klanttype"]
+
+
+    if klanttype == "premium":
+        return "Intensievere begeleiding (complex dossier)"
+    elif leeftijd >= 67: 
+        return "AOW-check en extra begeleiding"
+    elif besteding > 100:
+        return "Check aanvullende regelingen / samenloop"
+    else: 
+        return "Standaard dienstverlening"
+
+advies = genereer_advies(klant)
+
+print(advies)
 
 
 def samenvatting(klanten):
